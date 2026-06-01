@@ -1,10 +1,11 @@
+import os
 import psycopg2
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def get_connection():
+
     return psycopg2.connect(
-        host="localhost",
-        database="inventory_assistant",
-        user="postgres",
-        password="1234",
-        port="5432"
+        os.getenv("DATABASE_URL")
     )
